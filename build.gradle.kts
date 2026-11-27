@@ -46,8 +46,8 @@ dependencies {
     kapt("org.springframework.boot:spring-boot-configuration-processor:$springBootVersion")
     developmentOnly("org.springframework.boot:spring-boot-devtools:$springBootVersion")
     implementation("org.springframework.boot:spring-boot-starter-data-rest:$springBootVersion")
-    implementation("org.springframework.boot:spring-boot-starter-web:$springBootVersion")
-    implementation("org.springframework.boot:spring-boot-starter-webflux:$springBootVersion")
+    implementation("org.springframework.boot:spring-boot-starter-webclient:$springBootVersion")
+    implementation("org.springframework.boot:spring-boot-starter-webmvc:$springBootVersion")
 }
 
 kotlin {
