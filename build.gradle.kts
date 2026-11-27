@@ -1,5 +1,5 @@
 val kotlinxCoroutinesVersion = "1.11.0"
-val springBootVersion = "4.1.1"
+val springBootVersion = "4.2.0"
 val kotlinVersion = "2.3.21"
 
 plugins {
