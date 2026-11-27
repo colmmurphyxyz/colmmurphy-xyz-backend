@@ -4,14 +4,14 @@ import com.fasterxml.jackson.annotation.JsonProperty
 
 data class GetRecentTracksResponse(
     @JsonProperty("recenttracks")
-    val recentTracks: RecentTracksResponse
+    val recentTracks: RecentTracksResponse,
 )
 
 data class RecentTracksResponse(
     @JsonProperty("track")
     val tracks: List<LastFMTrackModel>,
     @JsonProperty("@attr")
-    val attr: RecentTracksAttributes
+    val attr: RecentTracksAttributes,
 )
 
 data class LastFMTrackModel(
@@ -21,6 +21,9 @@ data class LastFMTrackModel(
     val album: LastFMAlbumPreview,
     val name: String,
     val url: String,
+    val date: LastFMDate? = null,
+    @JsonProperty("@attr")
+    val attr: LastFMTrackAttr? = null,
 )
 
 data class RecentTracksAttributes(
@@ -40,11 +43,23 @@ data class LastFMArtistPreview(
 data class LastFMImagePreview(
     val size: String,
     @JsonProperty("#text")
-    val url: String?
+    val url: String?,
 )
 
 data class LastFMAlbumPreview(
     val mbid: String?,
     @JsonProperty("#text")
-    val text: String
+    val text: String,
+)
+
+data class LastFMDate(
+    @JsonProperty("uts")
+    val utc: Long,
+    @JsonProperty("#text")
+    val text: String,
+)
+
+data class LastFMTrackAttr(
+    @JsonProperty("nowplaying")
+    val nowPlaying: Boolean,
 )

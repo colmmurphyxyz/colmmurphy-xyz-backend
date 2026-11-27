@@ -19,6 +19,8 @@ class LastFMServiceImpl(
                     artistName = it.artist.text,
                     trackName = it.name,
                     albumName = it.album.text,
+                    playingNow = it.attr?.nowPlaying ?: false,
+                    timestampMs = it.date?.utc,
                     images =
                         it.images.map { imageModel ->
                             LastFMImageDto(

@@ -9,6 +9,8 @@ data class LastFMRecentTrackDto(
     val images: List<LastFMImageDto>,
     val albumName: String,
     val trackName: String,
+    val playingNow: Boolean,
+    val timestampMs: Long?,
 )
 
 data class LastFMImageDto(
