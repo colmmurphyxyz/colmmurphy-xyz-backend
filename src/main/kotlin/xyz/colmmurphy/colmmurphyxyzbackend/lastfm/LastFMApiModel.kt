@@ -53,6 +53,9 @@ data class LastFMAlbumPreview(
 )
 
 data class LastFMDate(
+    /**
+     * Time of play, in epoch seconds
+     */
     @JsonProperty("uts")
     val utc: Long,
     @JsonProperty("#text")

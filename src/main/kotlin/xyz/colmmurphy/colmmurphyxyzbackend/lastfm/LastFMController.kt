@@ -12,7 +12,7 @@ import java.util.concurrent.TimeUnit
 @CrossOrigin(origins = ["*"])
 @RestController
 class LastFMController(
-    @Autowired private val service: LastFMService
+    @Autowired private val service: LastFMService,
 ) {
     @GetMapping("/api/lastfm/recenttracks")
     suspend fun getRecentTracks(
@@ -23,6 +23,5 @@ class LastFMController(
             .ok()
             .cacheControl(CacheControl.maxAge(5, TimeUnit.MINUTES))
             .body(response)
-
     }
 }
